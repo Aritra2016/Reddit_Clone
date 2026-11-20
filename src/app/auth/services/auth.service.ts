@@ -13,22 +13,16 @@ import { LoginRequest } from "../models/login-request";
 })
 export class AuthService{
 
-     private readonly AUTH_API =
-      `${environment.apiBaseUrl}/auth`;
+     private readonly AUTH_API = `${environment.apiBaseUrl}/auth`;
 
    constructor(private http:HttpClient){}
 
    signUp(signUpRequest: SignupRequest):Observable<any>{
-       return this.http.post(
-          `${this.AUTH_API}/signup`,
-          SignupRequest
-      );
+       return this.http.post(`${this.AUTH_API}/signup`,signUpRequest);
 }
 
  login(loginRequest:LoginRequest):Observable<AuthenticationResponse> {
-   return this.http.post<AuthenticationResponse>(
-      '${this.AUTH_API}/login',loginRequest
-   );
+   return this.http.post<AuthenticationResponse>(`${this.AUTH_API}/login`,loginRequest);
  }
 
 

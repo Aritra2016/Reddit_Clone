@@ -1,10 +1,12 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { SignupComponent } from './auth/signup/signup.component';
+import { LoginComponent } from './auth/login/login.component';
 
 const routes: Routes = [
   {path: 'signup', component: SignupComponent},
-  {path: 'sign-up', redirectTo: 'signup', pathMatch: 'full'}
+  {path: 'sign-up', redirectTo: 'signup', pathMatch: 'full'},
+  {path: 'login', component: LoginComponent}
 ];
 
 @NgModule({

@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { SignRequestpayload } from './signup-request.payload';
+import { Router } from '@angular/router';
+import { AuthService } from '../services/auth.service';
+import { SignupRequest } from '../models/signup-request';
 
 @Component({
   selector: 'app-signup',
@@ -10,15 +12,9 @@ import { SignRequestpayload } from './signup-request.payload';
 export class SignupComponent implements OnInit {
 
   signUpForm!: FormGroup;
-  signupRequestPayLoad: SignRequestpayload;
+  errorMessage: string = '';
 
-  constructor(){
-    this.signupRequestPayLoad={
-      username:'',
-      email:'',
-      password:''
-    }
-  }
+  constructor(private authService: AuthService, private router: Router) { }
 
   ngOnInit(): void {
     this.signUpForm = new FormGroup({
@@ -29,15 +25,19 @@ export class SignupComponent implements OnInit {
   }
 
   signUp() {
-    
-   this.signupRequestPayLoad.email= this.signUpForm.get('email')?.value;
-
-   this.signupRequestPayLoad.password= this.signUpForm.get('password')?.value;
-
-   this.signupRequestPayLoad.username=
-   this.signUpForm.get('username')?.value;
-    }
-
-    
+    const payload: SignupRequest = {
+      email: this.signUpForm.get('email')?.value,
+      username: this.signUpForm.get('username')?.value,
+      password: this.signUpForm.get('password')?.value
+    };
+    this.authService.signUp(payload).subscribe({
+      next: () => this.router.navigateByUrl('/login'),
+      error: () => this.errorMessage = 'Registration failed. Please try again.'
+    });
   }
+
+  onCancel(): void {
+    this.router.navigateByUrl('/');
+  }
+}
 
